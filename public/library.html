@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLibrary | My Library</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/library.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>MyLibrary</h1>
+        <p>Your personal digital bookshelf.</p>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="library.html">My Library</a>
+    </nav>
+    <main>
+        <section class="dashboard">
+            <h2>Search for Books</h2>
+            <form id="searchForm">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Enter a book title or author..."
+                    required>
+                <button type="submit" class="mainButton">Search</button>
+            </form>
+            <div id="searchResults">
+                <p>Search Open Library to discover books.</p>
+            </div>
+        </section>
+
+        <section class="dashboard">
+            <h2>Create a Collection</h2>
+            <form id="collectionForm">
+                <label for="collectionName">Collection Name</label>
+                <input
+                    type="text"
+                    id="collectionName"
+                    placeholder="Example: Favorite Fantasy Books"
+                    required>
+
+                <label for="collectionDescription">Description</label>
+                <textarea
+                    id="collectionDescription"
+                    placeholder="Describe your collection..."></textarea>
+
+                <label>
+                    <input type="checkbox" id="collectionPublic">
+                    Make this collection public
+                </label>
+
+                <button type="submit" class="mainButton">
+                    Create Collection
+                </button>
+            </form>
+            <p id="collectionMessage"></p>
+        </section>
+
+        <section class="dashboard">
+            <h2>My Saved Books</h2>
+            <div id="savedBooks">
+                <p>Loading your saved books...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>MyLibrary - A WebApp for Readers.</p>
+    </footer>
+</body>
+</html>

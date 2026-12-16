@@ -30,7 +30,6 @@ app.get('/books', async (req, res) => {
       message: 'An error occurred when attempting to retrieve your book data',
     });
   } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
     res.json(data);
   }
 });
@@ -72,7 +71,6 @@ app.post('/books', async(req, res) => {
       message: 'An error occurred when attempting to save your data',
     });
   } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
     res.json(data);
   }
 });
@@ -119,7 +117,6 @@ app.post('/collections', async (req, res) => {
       message: 'An error occurred when attempting to create your collection',
     });
   } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
     res.status(201).json({
       message: 'Collection created succesfully.',
       collection: data

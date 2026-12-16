@@ -13,6 +13,58 @@ async function loadRecentBooks(){
     books.slice(0, 5).forEach(book =>{
         const card = document.createElement('div');
         card.className = 'bookCard';
-        c
-    })
+        const title = document.createElement('h3');
+        title.textContent = book.title;
+        const author = document.createElement('p');
+        author.textContent = book.author || 'Unknown Author';
+        card.appendChild(title);
+        card.appendChild(author);
+        if (book.cover_id) {
+            const cover = document.createElement('img');
+            cover.src = `https://covers.openlibrary.org/b/id/${book.cover_id}-M.jpg`;
+            cover.alt = `Cover of ${book.title}`;
+            card.prepend(cover);
+        }
+        bookContainer.appendChild(card);
+        if (error) {
+        console.error(error);
+        bookContainer.textContent = 'Unable to load your recently added books.';
+        }
+
+    });
+}
+
+async function loadCollections(){
+    const collectionContainer = document.getElementById('collections');
+    const response = await fetch('/collections');
+    if (!response.ok) {
+        throw new Error('Unable to retrieve collections.')
+    }
+    const collections = await response.json();
+    collectionContainer.replaceChildren();
+    if (collections.length === 0){
+        collectionContainer.textContent = 'You have not created any collections yet.';
+        return;
+    }
+    collections.forEach(collection => {
+        const card = document.createElement('div');
+        card.className = 'collectionCard';
+        const name = document.createElement('h3');
+        name.textContent = collection.name;
+        const description = document.createElement('p');
+        description.textContent = collection.description || 'No description provided.';
+        card.appendChild(name);
+        card.appendChild(description);
+        collectionContainer.appendChild(card);
+    });
+}
+function initalizeHomepage(){
+    loadRecentBooks();
+    loadCollections();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initalizeHomepage);
+} else {
+    initalizeHomepage();
 }
