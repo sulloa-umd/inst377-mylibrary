@@ -6,7 +6,7 @@ MyLibrary is a web application designed to help readers organize, manage, and ke
 
 The application allows users to manage their reading progress, rate books, and write personal notes about their saved books.
 
-You can also find it deployed here: https://github.com/sulloa-umd/inst377-mylibrary
+You can also find it deployed here: [Vercel](https://sulloa-umd-inst377-mylibrary.vercel.app/)
 
 ## Features
 
