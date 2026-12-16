@@ -126,7 +126,7 @@ app.post('/collections', async (req, res) => {
 
 // GET: Retrieve all collections
 app.get('/collections', async (req, res) => {
-  const {data, error} = await supabase.from('collections').select('*').order('created_at', {asecending: false});
+  const {data, error} = await supabase.from('collections').select('*').order('created_at', {ascending: false});
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
     res.statusCode = 500;
@@ -137,11 +137,114 @@ app.get('/collections', async (req, res) => {
   res.status(200).json(data);
 });
 
+// DELETE: Remove a collection and all its books
+app.delete('/collections/:id', async (req, res) => {
+  const {id} = req.params;
+  const {error: booksError} = await supabase
+    .from('books')
+    .delete()
+    .eq('collection_id', id);
+  if (booksError) {
+    return res.status(500).json({
+      error: booksError.message
+    });
+  }
+  const {data, error} = await supabase
+    .from('collections')
+    .delete()
+    .eq('id', id)
+    .select()
+    .single();
+  if (error) {
+    return res.status(500).json({
+      error: error.message
+    });
+  }
+  res.json({
+    message: 'Collection and its books deleted successfully.',
+    collection: data
+  });
+});
+
+// BOOK DETAILS
+app.patch('/books/:id', async (req, res) => {
+  const {id} = req.params;
+  const { reading_status, rating, notes } = req.body;
+  const updates = {};
+  // Validate and add reading status if provided
+  if (reading_status !== undefined) {
+    const allowedStatuses = [
+      'Want to Read',
+      'Currently Reading',
+      'Read'
+    ];
+    if (!allowedStatuses.includes(reading_status)) {
+      return res.status(400).json({
+        error: 'Invalid reading status.'
+      });
+    }
+    updates.reading_status = reading_status;
+  }
+  // Validate and add rating if given
+  if (rating !== undefined) {
+    if (
+      rating !== null &&
+      (!Number.isInteger(rating) || rating < 1 || rating > 5)
+    ) {
+      return res.status(400).json({
+        error: 'Rating must be a whole number between 1 and 5, or null.'
+      });
+    }
+    updates.rating = rating;
+  }
+  // Add notes if given
+  if (notes !== undefined) {
+    if (notes !== null && typeof notes !== 'string') {
+      return res.status(400).json({
+        error: 'Notes must be text or null.'
+      });
+    }
+    updates.notes = notes;
+  }
+  // Make sure there is something to update
+  if (Object.keys(updates).length === 0) {
+    return res.status(400).json({
+      error: 'No valid fields provided for update.'
+    });
+  }
+  const { data, error } = await supabase
+    .from('books')
+    .update(updates)
+    .eq('id', id)
+    .select()
+    .single();
+  if (error) {
+    return res.status(500).json({ error: error.message });
+  }
+  res.json(data);
+});
+
+// Remove a book from a collection
+app.delete('/books/:id', async (req, res) => {
+  const {id} = req.params;
+  const {data, error} = await supabase
+  .from('books')
+  .delete()
+  .eq('id', id)
+  .select()
+  .single();
+
+  if (error) {
+    return res.status(500).json({error: error.message});
+  }
+  res.json({ message: 'Book removed succesfully.', data});
+});
+
+
 // Local Server
 if(require.main === module){
   app.listen(port, () => {
     console.log(`MyLibrary is running at http://localhost:${port}`);
   })
 }
-
 module.exports = app;

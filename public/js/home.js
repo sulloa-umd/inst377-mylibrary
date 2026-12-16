@@ -26,11 +26,6 @@ async function loadRecentBooks(){
             card.prepend(cover);
         }
         bookContainer.appendChild(card);
-        if (error) {
-        console.error(error);
-        bookContainer.textContent = 'Unable to load your recently added books.';
-        }
-
     });
 }
 
@@ -53,11 +48,32 @@ async function loadCollections(){
         name.textContent = collection.name;
         const description = document.createElement('p');
         description.textContent = collection.description || 'No description provided.';
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'Delete Collection';
+        deleteButton.addEventListener('click', async() => {
+            await deleteCollection(collection.id, collection,name);
+        });
         card.appendChild(name);
         card.appendChild(description);
+        card.appendChild(deleteButton);
         collectionContainer.appendChild(card);
     });
 }
+
+async function deleteCollection(collectionId, collectionName) {
+    const confirmed = confirm(`Are you sure you want to delete "${collectionName}"?\n\nThis will permanently delete the collection and all books saved inside it.`);
+    if (!confirmed) return;
+    const response = await fetch(`/collections/${collectionId}`, {method: 'DELETE'});
+    const result = await response.json();
+    if (!response.ok) {
+        throw new Error(result.error || 'Unable to delete collection.');
+    }
+    alert('Collection deleted successfully!');
+    await loadAvailableCollections();
+    await loadSavedBooks();
+}
+
 function initalizeHomepage(){
     loadRecentBooks();
     loadCollections();
