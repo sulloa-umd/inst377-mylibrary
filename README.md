@@ -4,7 +4,7 @@
 
 MyLibrary is a web application designed to help readers organize, manage, and keep track of their personal book collections. Using the Open Library API, users can search for books and save information about their selected titles into personalized collections.
 
-The application allows users to manage their reading progress, rate books, and write personal notes about their saved books.
+The application allows users to manage their reading progress, rate books, and write personal notes about their saved books. Primarily a desktop browser app. 
 
 You can also find it deployed here: [Vercel](https://sulloa-umd-inst377-mylibrary.vercel.app/)
 
